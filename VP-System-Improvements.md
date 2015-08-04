@@ -28,7 +28,7 @@
 * Add Patch – brings up searchable, draggable, visual patch library w/ links to help for each patch
 * Tab - hide/show Patch layer
 
-## Objects
+### Objects
 
 * Primitives
 * Pre-made Vizor world building objects - rocks, trees, mountains etc
@@ -36,22 +36,22 @@
 * Cameras & Lights 
 * Input objects – in-world pre-built toggle switches, knobs & sliders.
 
-## Generators
+### Generators
 
 * Numbers: large value display, and options to count up, count down, count in .. increments, start at.., stop at .., and maybe count in special sequences (fibonacci, primes etc), plus inputs to trigger each of these from other patches. 
 * Social – accept inputs from users FB, Twitter, Instagram accounts via API that can be used to generate values in Vizor
 * Particles – 2D & 3D
 
 
-## Modifiers
+### Modifiers
 
-## Interactions
+### Interactions
 
 * On Click – as it sounds
 * Proximity Trigger – if Object or User Camera arrives at / near coordinates XYZ, output trigger value
 * Loop Recorder – a box that has a REC button and will record any values input into it, until turned off, then in play mode it just repeats whatever was sent, with the same timing, and loops
 
-## Animations
+### Animation
 
 * Grow
 * Walk
@@ -60,10 +60,10 @@
 * Flow
 * Squeeze 
 
-## Vizor specific
+### Vizor specific
 
 * World layer
-* Cues
+* Links/Cues
 
 
 
