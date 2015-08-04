@@ -1,4 +1,4 @@
-## General Approach
+### General Approach
 
 1. Expose as many of the values that are _usefully_ user modifiable to the UI
 2. All user exposed values should be clickable/tappable (to edit) and draggable (left to decrease, right to increase)
@@ -11,7 +11,7 @@
 9. Shortcuts – perhaps like Origami, hover over a Master port and press "i" to add an interaction patch, and get a small dialogue that lets you choose which interaction before adding it
 10. Easier custom patches (largely by just renaming & redesigning input/output proxy patches)
 
-## General Patch Categories
+### General Patch Categories
 
 * **Objects** – includes Cameras, Lights, Figures, and input objects (ie in-world switches etc)
 * **Generators** – anything that generates something – be it values, particles or whatever
