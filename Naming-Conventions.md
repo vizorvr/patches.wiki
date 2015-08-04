@@ -15,5 +15,5 @@
 * Modifiers – patches that reverse flows, randomise values, change colours or in any way modify Generators or Objects)
 * Interactions – patches that take user input & alter the scene based on that input (onclick, controllers, recorders, triggers etc)
 * Animations - patches that specifically add animation to an object
-* Spaces – master patches for a Vizor space
+* Spaces – master patches for a Vizor space (special one, not in add patch UI but on main nav)
 * Structure – patches that are structural elements: blank patch, loop, add input/output, 
