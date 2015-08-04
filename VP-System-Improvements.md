@@ -23,10 +23,11 @@
 
 ### Patch Layer Controls / Shortcuts
 
-* Zoom in/out patch layer
+* +/- Zoom in/out patch layer
 * View Parent – go back/up a level
 * Add Patch – brings up searchable, draggable, visual patch library w/ links to help for each patch
 * Tab - hide/show Patch layer
+* all complex nested patches should by default be zoomed to fit on screen (otherwise Command-Zero = return to fit all patches on screen)
 
 ### Objects
 
