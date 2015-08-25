@@ -6,7 +6,7 @@ Vizor THREE branch current annoying bugs (on destroy)
 - [ ] text saying "add mesh" on the scene plugin should say "add 3dobject" instead.
 - [ ] how to control draw order?
 - [ ] how is babby formed?
-- [ ] how to control double sidedness
+- [x] how to control double sidedness
 - [ ] show default values of input slots in the tooltip in all plugins! important for me for debugging.
 - [ ] I need better material controls. For example blend modes and alpha.
 - [ ] gazeclicker is great but I also want a "3d mouse cursor" for object picking.
