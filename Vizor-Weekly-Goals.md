@@ -5,6 +5,7 @@
 - [ ] design login / signup view `Matt`
 - [ ] design Home generation view `Matt`
 - [ ] design Home complete / go to VR view `Matt`
+- [ ] sketch out ideas for landing page `Matt`
 - [ ] proof of concept: gaze-pick, gaze-move, gaze-place `Reiska`
 
 
