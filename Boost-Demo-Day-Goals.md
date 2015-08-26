@@ -9,6 +9,11 @@
 
 ## Demo Requirements
 
+**Vizor 2D UI**
+- [ ] new UI for main navbar
+- [ ] update the patch UI 
+- [ ] design object & patch browser dialogues
+
 **In-VR UI system**
 - [ ] use Sixense controllers 
 - [ ] Climate Control (adjust sky with sliders)
