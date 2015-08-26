@@ -1,4 +1,4 @@
-`The goal of demo day is to use Vizor to build, run & demonstrate (in VR?) a simple VR app live on stage. That app will be a simple home space creator.`
+**The goal of demo day is to use Vizor to build, run & demonstrate (in VR?) a simple VR app live on stage. That app will be a simple home space creator.**
 
 ## General flow
 * Start at editor
