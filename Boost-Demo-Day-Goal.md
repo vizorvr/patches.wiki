@@ -9,7 +9,7 @@
 
 ## Demo Design & Build Requirements
 
-New Code
+**New Code**
 - [ ] Sixense controller plugin
 
 **Vizor 2D UI**
