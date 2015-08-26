@@ -8,6 +8,10 @@
 * have another user come up on stage with a phone who can view & faux-edit the graph too ? 
 
 ## Demo Design & Build Requirements
+
+New Code
+- [ ] Sixense controller plugin
+
 **Vizor 2D UI**
 - [ ] new UI for main navbar
 - [ ] update the patch UI (or at least those parts needed for the demo) with a revised style
@@ -15,7 +19,7 @@
 - [ ] design object & patch browser dialogues
 
 **In-VR UI system**
-- [ ] use Sixense controllers 
+ 
 - [ ] Climate Control (adjust sky with sliders)
 - [ ] Object browser (use to add birds & tree to space)
 - [ ] Browse to that experience
