@@ -21,8 +21,6 @@
 - [ ] draggable values exposed on patch UI
 
 **In-VR UI system**
-
-- [ ] Object browser (use to add birds & tree to space)
 - [ ] icons for menu 
 
 **Objects**
