@@ -7,7 +7,7 @@
 * use some (Sixense?) controllers to add & place objects in the terrain environment eg flying animated birds (from Rome threejs) 
 * have another user come up on stage with a phone who can view & faux-edit the graph too ? 
 
-## Demo Requirements
+## Demo Design & Build Requirements
 **Vizor 2D UI**
 - [ ] new UI for main navbar
 - [ ] update the patch UI (or at least those parts needed for the demo)
