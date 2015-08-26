@@ -1,8 +1,8 @@
-**The goal of demo day is to use Vizor to build, run & demonstrate (in VR?) a simple VR app live on stage. That app will be a simple home space creator.**
+**The goal for demo day is to use Vizor to (re)build, run & demonstrate (in VR?) a simple VR app live on stage. That app will be a simple home space creator.**
 
 ## General flow
 * Start at editor
-* Customise & generate a terrain-based home space
+* Customise & generate a terrain-based home space with patch UI
 * go into VR
 * use some (Sixense?) controllers to add & place objects in the terrain environment eg flying animated birds (from Rome threejs) 
 * have another user come up on stage with a phone who can view & faux-edit the graph too ? 
