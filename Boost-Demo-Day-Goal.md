@@ -2,7 +2,7 @@
 
 ## General flow
 * Start at editor
-* Customise & generate a terrain-based home space with patch UI
+* Customise & generate a terrain-based home space with patch UI (and a non-scary number of patches)
 * go into VR
 * use some (Sixense?) controllers to add & place objects in the terrain environment eg flying animated birds (from Rome threejs) 
 * have another user come up on stage with a phone who can view & faux-edit the graph too ? 
@@ -14,6 +14,7 @@ New Code
 
 **Vizor 2D UI**
 - [ ] new UI for main navbar
+- [ ] Scene Editor Camera Controls
 - [ ] update the patch UI (or at least those parts needed for the demo) with a revised style
 - [ ] create new high level patches as required
 - [ ] design object & patch browser dialogues
