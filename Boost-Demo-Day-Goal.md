@@ -18,6 +18,7 @@
 - [ ] update the patch UI (or at least those parts needed for the demo) with a revised style
 - [ ] create new high level patches as required
 - [ ] design object & patch browser dialogues
+- [ ] draggable values exposed on patch UI
 
 **In-VR UI system**
 
