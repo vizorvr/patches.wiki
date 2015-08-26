@@ -10,7 +10,7 @@
 ## Demo Design & Build Requirements
 
 **New Code**
-- [ ] Sixense controller plugin
+- [ ] Sixense controller plugin (if possible)
 
 **Vizor 2D UI**
 - [ ] new UI for main navbar
@@ -20,10 +20,8 @@
 - [ ] design object & patch browser dialogues
 
 **In-VR UI system**
- 
-- [ ] Climate Control (adjust sky with sliders)
+
 - [ ] Object browser (use to add birds & tree to space)
-- [ ] Browse to that experience
 - [ ] icons for menu 
 
 **Objects**
