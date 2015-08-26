@@ -10,7 +10,8 @@
 ## Demo Design & Build Requirements
 **Vizor 2D UI**
 - [ ] new UI for main navbar
-- [ ] update the patch UI (or at least those parts needed for the demo)
+- [ ] update the patch UI (or at least those parts needed for the demo) with a revised style
+- [ ] create new high level patches as required
 - [ ] design object & patch browser dialogues
 
 **In-VR UI system**
