@@ -11,7 +11,7 @@
 
 **Vizor 2D UI**
 - [ ] new UI for main navbar
-- [ ] update the patch UI 
+- [ ] update the patch UI (or at least those parts needed for the demo)
 - [ ] design object & patch browser dialogues
 
 **In-VR UI system**
