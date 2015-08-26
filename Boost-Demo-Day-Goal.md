@@ -14,7 +14,7 @@
 
 **Vizor 2D UI**
 - [ ] new UI for main navbar
-- [ ] Scene Editor Camera Controls
+- [ ] Scene Editor Camera Controls (maybe not needed?)
 - [ ] update the patch UI (or at least those parts needed for the demo) with a revised style
 - [ ] create new high level patches as required
 - [ ] design object & patch browser dialogues
