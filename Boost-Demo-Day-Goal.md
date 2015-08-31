@@ -1,16 +1,12 @@
-**The goal for demo day is to use Vizor to (re)build, run & demonstrate (in VR?) a simple VR app live on stage. That app will be a simple home space creator.**
+**The goal for demo day is to use Vizor to build, run & demonstrate a VR simulation of a [space elevator](https://en.wikipedia.org/wiki/Space_elevator), live on stage.**
 
 ## General flow
 * Start at editor
-* Customise & generate a terrain-based home space with patch UI (and a non-scary number of patches)
+* Customise ...
 * go into VR
-* use some (Sixense?) controllers to add & place objects in the terrain environment eg flying animated birds (from Rome threejs) 
 * have another user come up on stage with a phone who can view & faux-edit the graph too ? 
 
 ## Demo Design & Build Requirements
-
-**New Code**
-- [ ] Sixense controller plugin (if possible)
 
 **Vizor 2D UI**
 - [ ] new UI for main navbar
