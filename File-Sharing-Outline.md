@@ -19,3 +19,7 @@ User can see all assets in all projects visible to him
     binaryPath: '/data/scenes/bf8a....obj' 
 }
 ```
+
+UI Note:
+
+In Dashboard view, we'll allow users to filter by various things including objects, audio, graphs, shared graphs, User Created Patches (ie presets) etc.
