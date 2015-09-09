@@ -2,6 +2,7 @@
 ## User View
 
 * see just my graphs
+* see shared graphs (other people's graph's i've edited)
 * see all of my files
 * search my files with live update
 * browse & fork a range of example graphs 
