@@ -1,5 +1,41 @@
 # Vizor File System
 
+## Assets
+* projects
+* graphs
+* patches
+* textures
+* texture packs
+* objects (+ textures & animations)
+* audio
+* video
+* json blobs
+
+- An asset belongs to a graph or patch. 
+- A project contains one or more graphs and patches. 
+- A user can see the assets in the projects, graphs, and patches she has access to.
+- An asset can have a binary file (named with its content hash). 
+
+## Asset system features
+
+* duplicate
+* move
+* rename
+* preview
+* share
+* publish
+* search
+* upload
+* delete
+* read, stream, download
+* write
+* validate
+* normalize
+
+- Share means share in the access control sense - eg. allow someone to edit. Sharing basically only applies to graphs and projects. 
+- Share goes to Editor
+- Publish goes to Player
+
 ## User Page (aka Project Browser)
 
 * user avatar, username, general account settings
