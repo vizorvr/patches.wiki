@@ -11,10 +11,12 @@
 * video
 * json blobs
 
-- An asset belongs to a graph or patch. 
-- A project contains one or more graphs and patches. 
-- A user can see the assets in the projects, graphs, and patches she has access to.
-- An asset can have a binary file (named with its content hash). 
+### Asset relationships
+
+- Assets are referred to by graphs and patches.
+- A project contains graphs and patches. 
+- A user can see all the assets in the projects, graphs, and patches she has been shared.
+- An asset can have a binary file (named with its content hash), eg. the actual image blob.
 
 ![file browser](http://i.imgur.com/cRVnebX.png)
 
@@ -33,6 +35,8 @@
 * write
 * validate
 * normalize
+
+### A note about sharing vs. publishing
 
 - Share means share in the access control sense - eg. allow someone to edit. Sharing basically only applies to graphs and projects. 
 - Share goes to Editor
