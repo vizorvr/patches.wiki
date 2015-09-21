@@ -16,6 +16,8 @@
 - A user can see the assets in the projects, graphs, and patches she has access to.
 - An asset can have a binary file (named with its content hash). 
 
+![file browser](http://i.imgur.com/cRVnebX.png)
+
 ## Asset system features
 
 * duplicate
