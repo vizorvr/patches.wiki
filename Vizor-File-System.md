@@ -22,7 +22,7 @@
 
 ![file browser](http://i.imgur.com/fpGf8Qf.png)
 
-- NB: For public Graph, Project, and Patch shares, UserAssetGrant will have userId of '*' instead of having one for every user
+- NB: For public Graph, Project, and Patch shares, `UserAssetGrant` will have userId of `*` instead of having one for every user
 
 ## Asset system features
 
