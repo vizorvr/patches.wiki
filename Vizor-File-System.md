@@ -18,7 +18,11 @@
 - A user can see all the assets in the projects, graphs, and patches she has been shared.
 - An asset can have a binary file (named with its content hash), eg. the actual image blob.
 
-![file browser](http://i.imgur.com/cRVnebX.png)
+### Permissions
+
+![file browser](http://i.imgur.com/fpGf8Qf.png)
+
+- NB: For public Graph, Project, and Patch shares, UserAssetGrant will have userId of '*' instead of having one for every user
 
 ## Asset system features
 
