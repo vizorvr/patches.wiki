@@ -1,3 +1,4 @@
+```
 /						front page
 /edit, /editor					redirect to New
 
@@ -13,3 +14,4 @@
 
 /:username					current user’s feed
 
+```
