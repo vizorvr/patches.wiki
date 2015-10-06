@@ -13,6 +13,7 @@ Visual Programming
 * L - hide/show asset Library
 * V - toggle World Editor mode
 * @ - focus in Chat window
+* \ - view source
 
 3D Editor (World Editor)
 
