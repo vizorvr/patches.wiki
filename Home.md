@@ -1,1 +1,1 @@
-Welcome to the vizor-create wiki!
+Welcome to the vizor wiki!
