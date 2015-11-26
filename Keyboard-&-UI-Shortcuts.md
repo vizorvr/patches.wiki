@@ -1,23 +1,21 @@
-Visual Programming
-
-* 1-0 Numbers for commonly used patches 
-* tab - toggle Patch Layer
-* ctrl+b (cmd+b) - toggle floating panels
-* shift+tab - hide UI layer
-* I - select patch & hit I to get to patch Inspector (allows hiding/showing ports etc)
 * ? - show the keyboard shortcuts as an overlay card
-* C - hide/show chat
-* hover over a port to see the value coming into that port. Click the port to get the overlay to stay until dismissed
-* right-click on patch layer to get minimised Patch Library Search box
+
+General
+* tab - toggle between Build and Program
+* ctrl+b (cmd+b) - show or hide the floating panels
+* shift+cmd+u (shift+ctrl+u) - hide the floating panels and the patch editor if visible
 * /,Q - focus on Patch library when UI is shown
-* L - hide/show asset Library
-* V - toggle World Editor mode
+* V - toggle currently shown camera
 * @ - focus in Chat window
-* \ - view source
 
-3D Editor (World Editor)
+3D Editor (Build mode)
+* M - move
+* R - rotate (or hold ctrl/cmd)
+* S - scale (or hold shift + ctrl/cmd)
 
-(tbd as we add controls to it)
-
-* —
-* — 
+Patch editor (Program mode)
+* 1-0 Numbers for commonly used patches 
+* right-click in the patch editor to add a new node by selecting from a list of all available nodes
+* hover over a port to see the value coming into that port. Click the port to get the overlay to stay until dismissed
+* I - select patch & hit I to get to patch Inspector (allows hiding/showing ports etc)
+* \ - view graph source
