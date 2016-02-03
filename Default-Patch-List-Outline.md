@@ -3,75 +3,74 @@ So this is not complete, just a work in progress. But something along these line
 Default Set (Normal Users)
 
 PRIMITIVES
-Cube
-Sphere
-Cylinder
-Dodecahedron
-Torus
-Ring
+* Cube
+* Sphere
+* Cylinder
+* Dodecahedron
+* Torus
+* Ring
 
 SCENE BUILDING
-Sky Sphere
-Ground Plane
-Room
-Bird
-Robot
-Spaceship
-Tree
-Cloud
+* Sky Sphere
+* Ground Plane
+* Room
+* Bird
+* Robot
+* Spaceship
+* Tree
+* Cloud
 
 2D OBJECTS
-Text
-2D Image
+* Text
+* 2D Image
 
 LIGHTS
-Ambient
-Directional
-Hemisphere
-Point
+* Ambient
+* Directional
+* Hemisphere
+* Point
 
 INTERACTION
-Gazeclick
-On GazeIn
-On Gazeout
-Load Graph onClick
-Change Value onTrigger
+* Gazeclick
+* On GazeIn
+* On Gazeout
+* Load Graph onClick
+* Change Value onTrigger
 
 ANIMATION
-Basic Clock
-Random with Speed
-Circular Motion
-2 point Animation
+* Basic Clock
+* Random with Speed
+* Circular Motion
+* 2 point Animation
 
 360 IMAGES
-360 PhotoSphere
-Stereo Cubemap
+* 360 PhotoSphere
+* Stereo Cubemap
 
 GRAPH TOOLS
-Create Input 
-Create Output
-Number Input
-Vector to XYZ 
-XYZ to Vector
-Blank Patch
-Sticky Note
+* Create Input 
+* Create Output
+* Number Input
+* Vector to XYZ 
+* XYZ to Vector
+* Blank Patch
+* Sticky Note
 
 GRAPH CONTROLS
-Knob
-Slider
-On/Off Switch
+* Knob
+* Slider
+* On/Off Switch
 
 COLOR & TEXTURE
-Color Picker
-Texture Loader
+* Color Picker
+* Texture Loader
 
 MODEL LOADERS
-Basic Model Loader
-Phong Model Loader
+* Basic Model Loader
+* Phong Model Loader
 
 MUSIC & SOUND
-Audio Player
-
+* Audio Player
 
 
 
