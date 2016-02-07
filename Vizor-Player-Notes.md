@@ -21,6 +21,7 @@
 * ability for publisher to suppress all player controls (this would be essential for games, for example)
 * where to put Vizor player menu if not suppressed ? under viewers feet ? How is it triggered ? via Gazeclick ?
 * do we build this menu into every published Vizor file (unless suppress option is chosen) ?
+* if so, what does it do (e.g does user have an account ? if no, maybe options are: Home (Vizor VR Gallery), Replay, Exit. If so, Home (User page), Vizor VR Gallery, Replay, Edit, Exit)
 
 **Other points re VR player view**
 
