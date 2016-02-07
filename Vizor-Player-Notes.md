@@ -25,9 +25,10 @@
 
 **Other points re VR player view**
 
-* How do we browse experiences from within Vizor VR player ? 
-* Can i see other User pages here styled for VR ? 
-* Can i open other URLs from in here ? 
-* Can i see “Recently Visited Experiences” ? 
-* Can i start at my own user page (in VR) and browse experiences of other users ? 
-* Can i visit vizor.io/gallery in VR and do the same ?
+* how do we browse experiences from within Vizor VR player ? 
+* can i see other User pages here styled for VR ? 
+* can i open other URLs from in here ? 
+* can i see “Recently Visited Experiences” ? 
+* can i start at my own user page (in VR) and browse experiences of other users ? 
+* can i visit vizor.io/gallery in VR and do the same ?
+* should we be building all this as our own walled garden or can we somehow contribute to a more open VR web where you can browse across other VR experiences created by other platforms too (eg A-frame)
