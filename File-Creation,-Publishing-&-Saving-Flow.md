@@ -9,8 +9,9 @@
 * opens editor (or clicks “New File from User Page)
 * Dialogue to name file. By default, file name is pre-filled with “Untitled X” where X is number that counts upwards depending on how many previously existing untitled files there are.
 * if user clicks Create or clicks outside the dialogue, file is created with “Untitled X” name. If named, File is saved with that name.
-* on publish, if file is already named, Publish dialogue is pre-filled with this name, but is editable. If user edits file name, a duplicate file is saved with this 
+* on publish, if file is already named, Publish dialogue is pre-filled with this name, but is editable. If user edits file name, a duplicate file is saved with this. Screenshot is generated (or updated) on Publish. 
 name. 
+* if you do _not_ publish a file but just work on it, the screenshot is updated on closing the editor / opening another file.
 * we now have public files (published) and all other files (private)
 * only public (published) files will show when users visit other users pages
 
