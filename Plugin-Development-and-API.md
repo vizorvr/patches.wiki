@@ -1,15 +1,17 @@
 ### Introduction:
 
-Each plugin is implemented as a script placed in the _plugins_ folder having the extension .plugin.js.
+Each plugin is implemented as a script placed in _browser/plugins_ having the extension .plugin.js.
 
 Individial plugins are registered with the system and placed in the editor context menu by adding them to _plugins/plugins.json_, which has the following syntax:
 
 ```
 "Plugin Category": {
-    "Plugin Name": "filename_without_extension",
+    "Plugin Name": "plugin_id",
     ...
 }
 ```
+
+**plugin_id** must match the filename (without .plugin.js) in _browser/plugins_
 
 ### Plugin conceptual operation:
 
