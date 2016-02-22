@@ -2,14 +2,14 @@
 
 Each plugin is implemented as a script placed in the _plugins_ folder having the extension .plugin.js.
 
-Individial plugins are registered with the system and placed in the editor context menu by adding them to _plugins/plugins.json_, each line having the following syntax:
+Individial plugins are registered with the system and placed in the editor context menu by adding them to _plugins/plugins.json_, which has the following syntax:
 
 ```
-"Contextmenu path": "filename_without_extension"
-
+"Plugin Category": {
+    "Plugin Name": "filename_without_extension",
+    ...
+}
 ```
-
-The context menu path is similar to a normal UNIX path (using forward slashes), with each path element corresponding to a subgroup in the menu and the leaf node being the name of the plugin itself. The name declared here is used for display purposes only. It's used for the context menu and is the default node name for newly created plugin instances.
 
 ### Plugin conceptual operation:
 
@@ -25,38 +25,49 @@ A few plugins have neither in- or outputs and these usually serve cosmetic purpo
 
 ### Plugin implementation:
 
-The beginning of each plugin implementation starts with the declaration of a constructor function and its assignment to a property in the _plugins_ registry contained in the _E2_ namespace. To avoid leaving a dangling temporary variable around after load of the last registered plugin, this is typically simultaneously assigned to the _E2.p_ variable to aid in subsequent prototypical declaration of plugin methods.
+The beginning of each plugin implementation starts with the declaration of a constructor function and its assignment to a property _my_plugin_id_ (which must match the filename without .plugin.js) in the _plugins_ registry contained in the _E2_ namespace. The whole plugin declaration should be wrapped in a function() wrapper to avoid any variables leaking outside the scope.
+
+It is recommended to inherit the prototype class Plugin 
 
 Example:
 
-<pre style="overflow: auto; white-space: pre">E2.p = E2.plugins['filename_without_extension'] = function(core, node)
+<pre style="overflow: auto; white-space: pre">(function() {
+MyPlugin = E2.plugins.my_plugin_id = function(core, node)
 {
-    this.desc = 'Text string describing the plugin and its operation.';
+    Plugin.apply(this, arguments)
+
+    // The default description and the slot desc attributes below are overridden by documentation
+    // in /documentation/browser/plugins/plugin_name.md
+    this.desc = 'Text string describing the plugin and its operation.'
 
     this.input_slots = [ 
         {
             name: 'in', // Slot display name. Mandatory.
             dt: core.datatypes.FLOAT, // Data type. Mandatory.
-            desc: 'Description of slot purpose to be shown in the info view.', // Mandatory.
-            def: 0, // Default value. Optional.
-            lo: 0, // Minimum legal value. Optional.
-            hi: 10 // Maximum legal value. Optional.
+            desc: 'Default description of slot purpose to be shown in the info view.', // Optional
+            def: 0
         }, 
         ...
-    ];
+    ]
 
     this.output_slots = [
         {
             name: 'out',
             dt: core.datatypes.BOOL,
-            desc: 'True if <b>in</b> > 0',
-            def: true
+            desc: 'True if <b>in</b> > 0'
         },
         ...
-    ];
+    ]
 
-    this.state = {} // Optional. Declaration can be ommitted.
-};
+    this.state = {} // Optional state that is retained between Vizor sessions. 
+}
+
+// Inherit Plugin prototype
+MyPlugin.prototype = Object.create(Plugin.prototype)
+
+...
+
+})()
 </pre>
 
 The name of the property of _E2.plugins_ the constructor is assigned to must match the filename of the plugin without extension, as well as the identifier used to register it in _plugins/plugins.json_.
@@ -69,37 +80,37 @@ The plugin model is event driven. Event handlers are simply methods using reserv
 
 ### Plugin methods:
 
-#### E2.p.prototype.reset = function()
+#### Plugin.prototype.reset = function()
 
 Called on plugin load, instantiation and when playback is stopped. If this method is omitted, it will not be scheduled for forced update after playback has been stopped and resumed. For the same reason, **generator** plugins will almost always implement this method. See also: `stop()`.
 
 * * *
 
-#### E2.p.prototype.destroy = function()
+#### Plugin.prototype.destroy = function()
 
 If declared, this method will be called by the Core immediately before its parent Node is destroyed along with all associated resources.
 
 * * *
 
-#### E2.p.prototype.play = function()
+#### Plugin.prototype.play = function()
 
 Called immediately before graph playback begins.
 
 * * *
 
-#### E2.p.prototype.pause = function()
+#### Plugin.prototype.pause = function()
 
 Called immediately after graph playback is paused.
 
 * * *
 
-#### E2.p.prototype.stop = function()
+#### Plugin.prototype.stop = function()
 
 Called immediately after graph playback is stopped. Unlike reset, it will not be called as part of plugin initialisation or deserialisation.
 
 * * *
 
-#### E2.p.prototype.connection_changed = function(on, conn, slot)
+#### Plugin.prototype.connection_changed = function(on, conn, slot)
 
 Called when the state of a given in- or outbound connection involving the plugin changes.
 
@@ -116,7 +127,7 @@ This method is typically implemented when a plugin needs to respond to disconnec
 
 * * *
 
-#### E2.p.prototype.update_input = function(slot, data)
+#### Plugin.prototype.update_input = function(slot, data)
 
 Called whenever an inbound connection has new data to deliver. The Core guarantees that connected input slots are processed in the same order that they are declared by the plugin. No similar guarantee is made for processing of output slots.
 
@@ -125,21 +136,27 @@ Called whenever an inbound connection has new data to deliver. The Core guarante
 
 The **slot** parameter is an object containing the following members:
 
+*   **slot.dynamic** (boolean): If set to true, indicates that this slot is a dynamic slot.
 *   **slot.desc** (string): Slot description.
 *   **slot.dt** core.datatypes reference.
-*   **slot.index** (integer): Static slot index. Equivalent to the index of the corresponding slot declaration as specified in the contructor function of the plugin.
+*   **slot.index** (integer): Static slot index. Equivalent to the index of the corresponding slot declaration as specified in the constructor function of the plugin.
 *   **slot.is_connected** (boolean): Indicates whether the slot is currently connected.
 *   **slot.name** (string): The slot name as show in the UI.
 *   **slot.type** (integer): The slot type. Either E2.slot_type.input or .output as appropriate.
+*   **slot.array**: (boolean): true if data coming from this input is an array (of slot.dt type data), false otherwise
 *   **slot.uid** (integer): _Optional_ – only present if this is a dynamic slot.
 
-To check which static slot is currently receiving input **slot.index** is used. The data can either be stored in plugin trainsient state by storing it in an arbitrary class property, be stored in the persisted **plugin.state** object, change UI state in response on incoming data and so on.
+To check which static slot is currently receiving input, testing for **slot.name** should be used instead of **slot.index** to avoid breaking graphs if inputs are added. The data can either be stored in plugin transient state by storing it in an arbitrary class property or be stored in the persisted **plugin.state** object, change UI state in response on incoming data and so on.
 
-If the plugin declares dynamic slots, whether **slot.uid** is defined can be used to differenciate between input to dynamic vs. static slots. Remember that **slot.uid** can legally be zero, so use `(slot.uid !== undefined)` to check for this.
+The default Plugin.prototype.update_input() implementation stores all input values into **this.inputValues** dictionary with slot.name as the key. It is recommended to override this behaviour only when needed.
+
+If the plugin declares dynamic slots, **slot.dynamic** boolean can be used to differentiate between input to dynamic vs. static slots. 
+
+In general, no changes to plugin state should be done in **update_input** but instead the input values stored and any state changing done in **update_state**.
 
 * * *
 
-#### E2.p.prototype.update_state = function()
+#### Plugin.prototype.update_state = function(updateContext)
 
 Called once every frame after all calls to `update_input()` has completed, if:
 
@@ -148,31 +165,33 @@ Called once every frame after all calls to `update_input()` has completed, if:
 *   This plugin has no input slots.
 *   This plugin is a nested graph _and_ doesn't have its .always_update property set to **false**.
 
-* * *
-
-#### E2.p.prototype.update_output = function(slot)
-
-Called once for every connected output slot if `update_state()` was previously called this frame. Like `update_input()`, the **slot** parameter is the instance of the slot of this plugin being polled. See also: `E2.p.prototype.query_output()`
+*   **updateContext** specifies the context which any temporal calculations should be executed in. It contains attributes **updateContext.abs_t** and **updateContext.delta_t** respectively for absolute time and delta time since the last frame.
 
 * * *
 
-#### E2.p.prototype.query_output = function(slot)
+#### Plugin.prototype.update_output = function(slot)
+
+Called once for every connected output slot if `update_state()` was previously called this frame. Like `update_input()`, the **slot** parameter is the instance of the slot of this plugin being polled. See also: `Plugin.prototype.query_output()`
+
+* * *
+
+#### Plugin.prototype.query_output = function(slot)
 
 If implemented, the Core will call this before calling `update_output()` for a given connected output slot. If this method return false, data flow will be blocked on that output connection.
 
 * * *
 
-#### E2.p.prototype.create_ui = function()
+#### Plugin.prototype.create_ui = function()
 
 Called when the canvas on which the plugin resides is being switched to for editing.
 
 jQuery is guaranteed to be available globally, so **$** can be used, although excessive use of jQuery, especially for event handling is discouraged in production code for performance reasons.
 
-Plugin implementators can create any nested set of DOM objects here, set up their own event handling and anything else they might like. When done, `create_ui()` is expected to return the root DOM element created, which will be dynamically shown on the surface of the plugin instance whenever visible in the editor. Always use the automatically persisted **state** plugin member to store UI state.
+Plugin implementers can create any nested set of DOM objects here, set up their own event handling and anything else they might like. When done, `create_ui()` is expected to return the root DOM element created, which will be dynamically shown on the surface of the plugin instance whenever visible in the editor. Always use the automatically persisted **state** plugin member to store UI state.
 
 * * *
 
-#### E2.p.prototype.state_changed = function(ui)
+#### Plugin.prototype.state_changed = function(ui)
 
 This method is called once after plugin creation or deserialization with **ui** set to _null_. This call can be used to do fundamental plugin instance initialization. If the plugin declares a UI, this method will be called seperately with **ui** equal to the root DOM element returned by `create_ui()` earlier. When this method is called the following is guaranteed by the core:
 
@@ -249,37 +268,43 @@ Returns the default value for the supplied data type.
 
 #### LinkedSlotGroup
 
-This is a support class that can be sued by plugins that declares multiple slots of type **ANY** and wants to link them such that if one of them are connected, all the controlled slots will match the datatype of the slot the initial connection is made with. Note that this is currently only supported for _static_ slots. It is used in the following way:
+This is a support class that can be used by plugins that declare multiple slots of type **ANY** and wants to link them such that if one of them are connected, all the controlled slots will match the datatype of the slot the initial connection is made with. Note that this is currently only supported for _static_ slots. It is used in the following way:
 
-<pre style="overflow: auto; white-space: pre">E2.p = E2.plugins["plugin_id"] = function(core, node)
+<pre style="overflow: auto; white-space: pre">(function() {
+MyPlugin = E2.plugins.my_plugin_id = function(core, node)
 {
-	this.desc = '...';
+    Plugin.apply(this, arguments)
 
-	this.input_slots = [ 
-		{ name: 'in_0', dt: ..., desc: '...' },
-		{ name: 'in_1', dt: core.datatypes.ANY, desc: '...' } 
-		{ name: 'in_2', dt: core.datatypes.ANY, desc: '...' } 
-	];
+    this.desc = '...'
 
-	this.output_slots = [
-		{ name: 'out_0', dt: core.datatypes.ANY, desc: '...' } 
-	];
+    this.input_slots = [ 
+        { name: 'in_0', dt: ..., desc: '...' },
+        { name: 'in_1', dt: core.datatypes.ANY, desc: '...' } 
+        { name: 'in_2', dt: core.datatypes.ANY, desc: '...' } 
+    ]
 
-	this.lsg = new LinkedSlotGroup(core, node, [this.input_slots[1], this.input_slots[2]], [this.output_slots[0]]);
-	this.value = null;
-};
+    this.output_slots = [
+        { name: 'out_0', dt: core.datatypes.ANY, desc: '...' } 
+    ]
 
-E2.p.prototype.connection_changed = function(on, conn, slot)
+    this.lsg = new LinkedSlotGroup(core, node, [this.input_slots[1], this.input_slots[2]], [this.output_slots[0]])
+    this.value = null
+}
+
+MyPlugin.prototype = Object.create(Plugin.prototype)
+
+MyPlugin.prototype.connection_changed = function(on, conn, slot)
 {
-	if(this.lsg.connection_changed(on, conn, slot))
-		this.value = this.lsg.core.get_default_value(this.lsg.dt);
-};
+    if(this.lsg.connection_changed(on, conn, slot))
+        this.value = this.lsg.core.get_default_value(this.lsg.dt)
+}
 
-E2.p.prototype.state_changed = function(ui)
+MyPlugin.prototype.state_changed = function(ui)
 {
-	if(!ui)
-		this.value = this.lsg.infer_dt(); // Returns the default value for the inferred data type.
-};
+    if(!ui)
+        this.value = this.lsg.infer_dt() // Returns the default value for the inferred data type.
+}
+})()
 </pre>
 
 * * *
@@ -317,22 +342,22 @@ E2.p.prototype.state_changed = function(ui)
 
 ### Advanced topics:
 
-*   **WebGL rendering**: The current WebGL graphics context of the active rendering canvas can be obtained via the **core** parameter supplied to the plugin constructor function as: `core.renderer.context`
+*   **WebGL rendering**: Vizor uses [https://github.com/mrdoob/three.js] (https://github.com/mrdoob/three.js) heavily for 
 
 *   **Computing and caching output values in `update_input()`**: As an exception to the above rule, it is possible is very simple cases to perform a calculation directly in `update_input()` and cache it for later emission by `update_output()`, omitting implementation of `update_state()` which will yield slightly better performance, although this approach should only be used sparingly.
 
 For example, we can imagine a plugin which adds 1 to an input float value implement its `update_input()` and `update_output()` as follows:
 
-<pre style="overflow: auto; white-space: pre">E2.p.prototype.update_input = function(slot, data)
+<pre style="overflow: auto; white-space: pre">MyPlugin.prototype.update_input = function(slot, data)
 {
     // We have only one input, no need to mask on slot.index -- it will always be 0
     // 'data' is guaranteed to be a float.
     this.output_value = data + 1;
-};
+}
 
 // No need for update_state() here...
 
-E2.p.prototype.update_output = function(slot, data)
+MyPlugin.prototype.update_output = function(slot, data)
 {
     return this.output_value;
 }
