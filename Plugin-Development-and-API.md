@@ -1,8 +1,9 @@
-### Introduction:
+### Introduction
 
-Each plugin is implemented as a script placed in _browser/plugins_ having the extension .plugin.js.
+The operation logic in Vizor is based around the concept of plugins.
+Each plugin resides in _browser/plugins_, with the unique name **plugin_id.plugin.js**
 
-Individial plugins are registered with the system and placed in the editor context menu by adding them to _plugins/plugins.json_, which has the following syntax:
+Individial plugins are registered with the system and placed in the editor context menu by adding them to the file _plugins/plugins.json_:
 
 ```javascript
 "Plugin Category": {
@@ -11,76 +12,167 @@ Individial plugins are registered with the system and placed in the editor conte
 }
 ```
 
-**plugin_id** must match the filename (without .plugin.js) in _browser/plugins_
+**plugin_id** must be the same as the filename, but without the .plugin.js extension
 
-### Plugin conceptual operation:
+### Plugin categories
 
 Each plugin can be roughly categorized into one of three groups:
 
-*   **Generators**: Plugins that only have output slots. Represents sources of data, which can be anything from user input to execution context values.
+*   **Generators**: Plugins that only have output slots. Represents sources of data, which can be anything from pure numbers, to mathematical functions, to geometry, user input and so on.
 
-*   **Modulators**: Plugins with both in- and outputs. Can be considered filters and represent operations on data from one or more sources.
+*   **Modulators**: Plugins with both input and outputs. Represent operations on data from one or more sources.
 
 *   **Emitters**: Plugins with only input slots. Usually provide final presentation of data which can be rendering, playback, recording or transmission to a remote receiver.
 
-A few plugins have neither in- or outputs and these usually serve cosmetic purposes. One example is the Annotation plugin, which provides a persistent on-canvas note or comment.
+Some plugins have neither inputs or outputs. These usually serve cosmetic purposes, like the Annotation plugin, which provides a persistent on-canvas note or comment.
 
-### Plugin implementation:
+### Plugin structure
 
-The beginning of each plugin implementation starts with the declaration of a constructor function and its assignment to a property _my_plugin_id_ (which must match the filename without .plugin.js) in the _plugins_ registry contained in the _E2_ namespace. The whole plugin declaration should be wrapped in a function() wrapper to avoid any variables leaking outside the scope.
+Generally each plugin has:
 
-It is recommended to inherit the prototype class Plugin 
+* An unique plugin id
+* Input slots
+* Output slots
+* Event handling methods
+* Internal variables and methods
 
-Example:
+Input and output slot arrays can be empty, but must be present.
+
+Input slots take in data, output slots output data. Slots declared at creation time are termed _static_, and slots created at run-time are called _dynamic_.
+
+Any plugin may also declare any amount of internal variables and functions to do calculation, store variables and so on, provided the names do not clash with the reserved methods or names.
+
+#### Slot datatypes
+
+Input and output slots have to have a datatype defined, or it can be 'ANY' to be decided automatically.
+
+```javascript
+this.datatypes = {
+		FLOAT: { id: 0, name: 'Float' },
+		SHADER: { id: 1, name: 'Shader' },
+		TEXTURE: { id: 2, name: 'Texture' },
+		COLOR: { id: 3, name: 'Color' },
+		MATRIX: { id: 4, name: 'Matrix' },
+		VECTOR: { id: 5, name: 'Vector' },
+		CAMERA: { id: 6, name: 'Camera' },
+		BOOL: { id: 7, name: 'Boolean' },
+		ANY: { id: 8, name: 'Arbitrary' },
+		MESH: { id: 9, name: 'Mesh' },
+		AUDIO: { id: 10, name: 'Audio' },
+		SCENE: { id: 11, name: 'Scene' },
+		MATERIAL: { id: 12, name: 'Material' },
+		LIGHT: { id: 13, name: 'Light' },
+		DELEGATE: { id: 14, name: 'Delegate' },
+		TEXT: { id: 15, name: 'Text' },
+		VIDEO: { id: 16, name: 'Video' },
+		ARRAY: { id: 17, name: 'Array' },
+		OBJECT: { id: 18, name: 'Object' }
+	};
+```
+#### Reserved plugin member names
+
+*   **id** (string): The plugin id
+*   **updated** (boolean): Flag indicating whether any input slots have updated this frame and whether `update_state()` need to be called as a consequence.
+*   **state**: For storing plugin state between sessions. Can be undefined.
+*   **isGraph** (boolean): A special state-flag used to identity nested graphs.
+*   **always_update** (boolean): If this plugin is a nested graph, when this flag is set `update_state()` will be called each frame regardless of whether any input connections have changed, provided this plugin is in a graph that has ben updated this frame.
+
+### Registering a plugin
+
+Each plugin must be registered in the _E2.plugins_ namespace, with the unique _plugin_id_.
+
+It is recommended to inherit the prototype class Plugin (_browser/scripts/plugin.js_), which contains many common methods shared by the plugins. 
+
+The plugin declaration should be wrapped in a function() wrapper to avoid any variables leaking outside the scope.
+
+#### Event handling
+
+The plugin model is event driven. Event handlers are simply methods defined in the plugin, using reserved names. These event methods are called by the E2.Core automatically when defined.
+
+#### Example Plugin
 
 ```javascript
 (function() {
-var MyPlugin = E2.plugins.my_plugin_id = function(core, node) {
-    Plugin.apply(this, arguments)
+	var ThreeTorusGeometryPlugin = E2.plugins.three_geometry_torus = function(core) {
+		Plugin.apply(this, arguments)
 
-    // The default description and the slot desc attributes below are overridden by documentation
-    // in /documentation/browser/plugins/plugin_name.md
-    this.desc = 'Text string describing the plugin and its operation.'
+		this.desc = 'THREE.js Torus Geometry'
 
-    this.input_slots = [ 
-        {
-            name: 'in', // Slot display name. Mandatory.
-            dt: core.datatypes.FLOAT, // Data type. Mandatory.
-            desc: 'Default description of slot purpose to be shown in the info view.', // Optional
-            def: 0
-        }, 
-        ...
-    ]
+		this.input_slots = [{
+			name: 'radius',
+			dt: core.datatypes.FLOAT,
+			def: 1
+		},
+		{
+			name: 'tube',
+			dt: core.datatypes.FLOAT,
+			def: 0.4
+		},
+		{
+			name: 'radialSegments',
+			dt: core.datatypes.FLOAT,
+			def: 8
+		},
+		{
+			name: 'tubularSegments',
+			dt: core.datatypes.FLOAT,
+			def: 6
+		},
+		{
+			name: 'arc',
+			dt: core.datatypes.FLOAT,
+			def: Math.PI * 2
+		}]
 
-    this.output_slots = [
-        {
-            name: 'out',
-            dt: core.datatypes.BOOL,
-            desc: 'True if <b>in</b> > 0'
-        },
-        ...
-    ]
+		this.output_slots = [{
+			name: 'geometry',
+			dt: core.datatypes.GEOMETRY
+		}]
 
-    this.state = {} // Optional state that is retained between Vizor sessions. 
-}
+		this.subdivisions = 1
 
-// Inherit Plugin prototype
-MyPlugin.prototype = Object.create(Plugin.prototype)
+		this.geometryDirty = true
+	}
 
-...
+	ThreeTorusGeometryPlugin.prototype = Object.create(Plugin.prototype)
+
+	ThreeTorusGeometryPlugin.prototype.generateGeometry = function() {
+		this.geometry = new THREE.BufferGeometry().fromGeometry(
+			new THREE.TorusGeometry(
+				this.inputValues.radius,
+				this.inputValues.tube,
+				Math.floor(this.inputValues.radialSegments),
+				Math.floor(this.inputValues.tubularSegments),
+				this.inputValues.arc))
+
+		this.geometryDirty = false
+	}
+
+	ThreeTorusGeometryPlugin.prototype.update_input = function(slot, data) {
+		if (this.inputValues[slot.name] !== data) {
+			this.geometryDirty = true
+		}
+
+		Plugin.prototype.update_input.apply(this, arguments)
+	}
+
+	ThreeTorusGeometryPlugin.prototype.update_state = function() {
+		if (this.geometryDirty) {
+			this.generateGeometry()
+		}
+	}
+
+	ThreeTorusGeometryPlugin.prototype.update_output = function() {
+		return this.geometry
+	}
 
 })()
 ```
 
-The name of the property of _E2.plugins_ the constructor is assigned to must match the filename of the plugin without extension, as well as the identifier used to register it in _plugins/plugins.json_.
+### Plugin event methods
 
-In- and output slot arrays can be empty, but must be present. Slots declared at plugin creation time are termed _static_, as opposed to slots created at run-time, which are called _dynamic_.
-
-The state member object is automatically persisted and deserialized by the Core. If a plugin does not require persistent state, the _plugin.state_ member can be left undefined.
-
-The plugin model is event driven. Event handlers are simply methods using reserved names that - if declared by a given plugin - are automatically called by the Core when required. Plugins authors can choose to implement any subset of these that are relevant for the behaviour of a given plugin.
-
-### Plugin methods:
+This is the list of default events that the Core propagates to all the plugins registered in the system.
+Plugins may choose to implement any number of these, depending on the wanted operation.
 
 #### Plugin.prototype.reset = function()
 
@@ -90,7 +182,7 @@ Called on plugin load, instantiation and when playback is stopped. If this metho
 
 #### Plugin.prototype.destroy = function()
 
-If declared, this method will be called by the Core immediately before its parent Node is destroyed along with all associated resources.
+Will be called by the Core immediately before its parent Node is destroyed along with all associated resources.
 
 * * *
 
@@ -134,7 +226,7 @@ This method is typically implemented when a plugin needs to respond to disconnec
 Called whenever an inbound connection has new data to deliver. The Core guarantees that connected input slots are processed in the same order that they are declared by the plugin. No similar guarantee is made for processing of output slots.
 
 *   **slot**: The slot that received the data
-*   **data**: The new data value. This is guranteed to be of the correct type and match that of the slot, although not all datatypes are guaranteed to have a _specified_ value. For all datatypes that are legally allowed to have no value such as Textures, an undefined value will always be **null**.
+*   **data**: The new data value. This is guaranteed to be of the correct type and match that of the slot, although not all datatypes are guaranteed to have a _specified_ value. For all datatypes that are legally allowed to have no value such as Textures, an undefined value will always be **null**.
 
 The **slot** parameter is an object containing the following members:
 
@@ -195,19 +287,17 @@ Plugin implementers can create any nested set of DOM objects here, set up their 
 
 #### Plugin.prototype.state_changed = function(ui)
 
-This method is called once after plugin creation or deserialization with **ui** set to _null_. This call can be used to do fundamental plugin instance initialization. If the plugin declares a UI, this method will be called seperately with **ui** equal to the root DOM element returned by `create_ui()` earlier. When this method is called the following is guaranteed by the core:
+This method is called once after plugin creation or deserialization, with **ui** set to _null_. 
+At this point the plugin should bind any event handlers that should only be added once
 
-*   That the **state** member will be deserialised and available.
-*   That the parent node will be fully deserialised with all data structures patched up and ready for use.
+If the plugin declares a UI, this method will be called seperately with **ui** equal to the root DOM element returned by `create_ui()` earlier. 
 
-### Other reserved plugin member names:
+When this method is called the following is true:
 
-*   **id** (string): The plugin type name as declared in _plugins/plugins.json_.
-*   **updated** (boolean): Flag indicating whether any input slots have updated this frame and whether `update_state()` need to be called as a consequence.
-*   **isGraph** (boolean): A special state-flag used to identity nested graphs.
-*   **always_update** (boolean): If this plugin is a nested graph, when this flag is set `update_state()` will be called each frame regardless of whether any input connections have changed provided this plugin is in itself residing in a graph that has ben updated this frame.
+*   The **state** member will be deserialised and available.
+*   The parent node will be fully deserialised with all data structures patched up and ready for use.
 
-### Core class interfaces:
+### Core class interfaces
 
 #### Node
 
@@ -312,39 +402,14 @@ MyPlugin.prototype.state_changed = function(ui)
 
 * * *
 
-### Datatypes:
-
-```javascript
-this.datatypes = {
-		FLOAT: { id: 0, name: 'Float' },
-		SHADER: { id: 1, name: 'Shader' },
-		TEXTURE: { id: 2, name: 'Texture' },
-		COLOR: { id: 3, name: 'Color' },
-		MATRIX: { id: 4, name: 'Matrix' },
-		VECTOR: { id: 5, name: 'Vector' },
-		CAMERA: { id: 6, name: 'Camera' },
-		BOOL: { id: 7, name: 'Boolean' },
-		ANY: { id: 8, name: 'Arbitrary' },
-		MESH: { id: 9, name: 'Mesh' },
-		AUDIO: { id: 10, name: 'Audio' },
-		SCENE: { id: 11, name: 'Scene' },
-		MATERIAL: { id: 12, name: 'Material' },
-		LIGHT: { id: 13, name: 'Light' },
-		DELEGATE: { id: 14, name: 'Delegate' },
-		TEXT: { id: 15, name: 'Text' },
-		VIDEO: { id: 16, name: 'Video' },
-		ARRAY: { id: 17, name: 'Array' },
-		OBJECT: { id: 18, name: 'Object' }
-	};
-```
 
 * * *
 
-### Common pitfalls:
+### Common pitfalls
 
 *   **Performing computation in `update_output()`**: Since output slots can be connected to more than once receiver concurrently, `update_output()` will be called once for each outbound connection that’s attached when the Core detects a successful run of `update_state()`. Thus calculations should always be performed in `update_state()` which will at most be run once per frame, and cached to be returned on request from `update_output()`.
 
-### Advanced topics:
+### Advanced topics
 
 *   **WebGL rendering**: Vizor uses [https://github.com/mrdoob/three.js] (https://github.com/mrdoob/three.js) heavily for 
 
