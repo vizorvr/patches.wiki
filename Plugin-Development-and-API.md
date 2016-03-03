@@ -4,7 +4,7 @@ Each plugin is implemented as a script placed in _browser/plugins_ having the ex
 
 Individial plugins are registered with the system and placed in the editor context menu by adding them to _plugins/plugins.json_, which has the following syntax:
 
-```
+```javascript
 "Plugin Category": {
     "Plugin Name": "plugin_id",
     ...
@@ -33,7 +33,8 @@ It is recommended to inherit the prototype class Plugin
 
 Example:
 
-<pre style="overflow: auto; white-space: pre">(function() {
+```javascript
+(function() {
 MyPlugin = E2.plugins.my_plugin_id = function(core, node)
 {
     Plugin.apply(this, arguments)
@@ -70,7 +71,7 @@ MyPlugin.prototype = Object.create(Plugin.prototype)
 ...
 
 })()
-</pre>
+```
 
 The name of the property of _E2.plugins_ the constructor is assigned to must match the filename of the plugin without extension, as well as the identifier used to register it in _plugins/plugins.json_.
 
@@ -272,7 +273,8 @@ Returns the default value for the supplied data type.
 
 This is a support class that can be used by plugins that declare multiple slots of type **ANY** and wants to link them such that if one of them are connected, all the controlled slots will match the datatype of the slot the initial connection is made with. Note that this is currently only supported for _static_ slots. It is used in the following way:
 
-<pre style="overflow: auto; white-space: pre">(function() {
+```javascript
+(function() {
 MyPlugin = E2.plugins.my_plugin_id = function(core, node)
 {
     Plugin.apply(this, arguments)
@@ -307,13 +309,14 @@ MyPlugin.prototype.state_changed = function(ui)
         this.value = this.lsg.infer_dt() // Returns the default value for the inferred data type.
 }
 })()
-</pre>
+```
 
 * * *
 
 ### Datatypes:
 
-<pre style="overflow: auto; white-space: pre">	this.datatypes = {
+```javascript
+this.datatypes = {
 		FLOAT: { id: 0, name: 'Float' },
 		SHADER: { id: 1, name: 'Shader' },
 		TEXTURE: { id: 2, name: 'Texture' },
@@ -334,7 +337,7 @@ MyPlugin.prototype.state_changed = function(ui)
 		ARRAY: { id: 17, name: 'Array' },
 		OBJECT: { id: 18, name: 'Object' }
 	};
-</pre>
+```
 
 * * *
 
@@ -350,7 +353,8 @@ MyPlugin.prototype.state_changed = function(ui)
 
 For example, we can imagine a plugin which adds 1 to an input float value implement its `update_input()` and `update_output()` as follows:
 
-<pre style="overflow: auto; white-space: pre">MyPlugin.prototype.update_input = function(slot, data)
+```javascript
+MyPlugin.prototype.update_input = function(slot, data)
 {
     // We have only one input, no need to mask on slot.index -- it will always be 0
     // 'data' is guaranteed to be a float.
@@ -363,6 +367,6 @@ MyPlugin.prototype.update_output = function(slot, data)
 {
     return this.output_value;
 }
-</pre>
+```
 
 *   **Inhibiting normal data flow**: The flow of data to any given input slot can be inhibited by decorating the slot declaration with a boolean flag with the name **inactive** set to **true**, i.e.: `this.input_slots[index].inactive = true`. Similarly, the inhibition can be revoked by removing the flag again, i.e. `delete this.input_slots[index].inactive`. Whenever `update_state()` is called, it’s implied that the plugin **updated** property is **true**. It is possible for a plugin implementation to abort data output based on logic in `update_state()`by setting **updated** to **false**, in which case no calls to `update_output()` or `update_input()` of the destination plugin will be made.
