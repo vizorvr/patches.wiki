@@ -35,8 +35,7 @@ Example:
 
 ```javascript
 (function() {
-MyPlugin = E2.plugins.my_plugin_id = function(core, node)
-{
+var MyPlugin = E2.plugins.my_plugin_id = function(core, node) {
     Plugin.apply(this, arguments)
 
     // The default description and the slot desc attributes below are overridden by documentation
