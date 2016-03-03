@@ -3,7 +3,7 @@
 The operation logic in Vizor is based around the concept of plugins.
 Each plugin resides in _browser/plugins_, with the unique name **plugin_id.plugin.js**
 
-Individial plugins are registered with the system and placed in the editor context menu by adding them to the file _plugins/plugins.json_:
+Individial plugins are registered with the system and placed in the editor context menu by adding them to the file _plugins/plugins.json_, which follows the syntax:
 
 ```javascript
 "Plugin Category": {
