@@ -214,23 +214,23 @@ Handles backreferencing the Object3d, which is required for Object3d picking and
 
 ### Extending input and output slots
 
-When defining custom inputs or outputs, you can concatenate the already existing _input_slots_ or _output_slots_ member to add to the abstract slots.
+When defining custom inputs or outputs, you can concatenate the already existing _input_slots_ or _output_slots_ to your plugin easily.
 
 Example for a material plugin:
 
 ```javascript
-        // First apply the parent class to get the input_slots and so on
-	AbstractThreeMaterialPlugin.apply(this, arguments)
+// First apply the parent class to get the input_slots and so on
+AbstractThreeMaterialPlugin.apply(this, arguments)
 
-        // Then add your custom input slots
-	this.input_slots = [ 
-		{ name: 'color',		dt: core.datatypes.COLOR, def: new THREE.Color(0xffffff) },
-		{ name: 'sizeAttenuation',	dt: core.datatypes.BOOL,  def: true },
-		{ name: 'lineWidth',		dt: core.datatypes.FLOAT, def: 0.01 },
-		{ name: 'near',			dt: core.datatypes.FLOAT, def: 0.01 },
-		{ name: 'far',			dt: core.datatypes.FLOAT, def: 1000 },
-		{ name: 'wireframe',		dt: core.datatypes.BOOL,  def: false }
-	].concat(this.input_slots)
+// Then add your custom input slots
+this.input_slots = [ 
+	{ name: 'color',		dt: core.datatypes.COLOR, def: new THREE.Color(0xffffff) },
+	{ name: 'sizeAttenuation',	dt: core.datatypes.BOOL,  def: true },
+	{ name: 'lineWidth',		dt: core.datatypes.FLOAT, def: 0.01 },
+	{ name: 'near',			dt: core.datatypes.FLOAT, def: 0.01 },
+	{ name: 'far',			dt: core.datatypes.FLOAT, def: 1000 },
+	{ name: 'wireframe',		dt: core.datatypes.BOOL,  def: false }
+].concat(this.input_slots)
 ```
 
 If you don't want to include the slots of the parent class, just omit the _.concat()_ call.
