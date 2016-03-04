@@ -169,6 +169,72 @@ The plugin model is event driven. Event handlers are simply methods defined in t
 })()
 ```
 
+### Abstract plugin classes
+
+Vizor contains several abstract plugin classes that can be used as prototype for certain types of plugins, in order to avoid duplicating functionality. 
+
+### List of abstract plugin classes
+
+####Plugin 
+(_browser/scripts/plugin.js_)
+
+Base class for all plugins, providing a good baseline with some common patterns.
+Should be used as base for almost all plugins.
+
+* * *
+
+####ThreeObject3dPlugin
+(_browser/scripts/threeObject3dPlugin.js_)
+
+Extends Plugin
+
+This is a base class for any plugins that output THREE.js Object3D's. 
+Handles parameters like position, rotation, and scale.
+
+* * *
+
+####AbstractThreeMaterial
+(_browser/scripts/abstractThreeMaterialPlugin.js_)
+
+Extends ThreeObject3dPlugin
+
+Base class for Plugins that output a Material.
+Contains default slots for common material properties and updating inputs to THREE.js Material properties
+
+* * *
+
+####AbstractThreeMesh 
+
+(_browser/scripts/abstractThreeMeshPlugin.js_)
+
+Extends ThreeObject3dPlugin
+
+Base class for plugins that output a Mesh and take geometry and material as inputs.
+Handles backreferencing the Object3d, which is required for Object3d picking and manipulating in the editor.
+
+### Extending input and output slots
+
+When defining custom inputs or outputs, you can concatenate the already existing _input_slots_ or _output_slots_ member to add to the abstract slots.
+
+Example for a material plugin:
+
+```javascript
+        // First apply the parent class to get the input_slots and so on
+	AbstractThreeMaterialPlugin.apply(this, arguments)
+
+        // Then add your custom input slots
+	this.input_slots = [ 
+		{ name: 'color',		dt: core.datatypes.COLOR, def: new THREE.Color(0xffffff) },
+		{ name: 'sizeAttenuation',	dt: core.datatypes.BOOL,  def: true },
+		{ name: 'lineWidth',		dt: core.datatypes.FLOAT, def: 0.01 },
+		{ name: 'near',			dt: core.datatypes.FLOAT, def: 0.01 },
+		{ name: 'far',			dt: core.datatypes.FLOAT, def: 1000 },
+		{ name: 'wireframe',		dt: core.datatypes.BOOL,  def: false }
+	].concat(this.input_slots)
+```
+
+If you don't want to include the slots of the parent class, just omit the _.concat()_ call.
+
 ### Plugin event methods
 
 This is the list of default events that the Core propagates to all the plugins registered in the system.
