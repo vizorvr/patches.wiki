@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Install [Chromedriver](https://sites.google.com/a/chromium.org/chromedriver/) and [JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
+- Install [Chromedriver](https://sites.google.com/a/chromium.org/chromedriver/) and [JDK] (http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) 8+
 
 ## Running the tests
 
