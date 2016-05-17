@@ -3,6 +3,7 @@
 * http://vizor.io/chriz/deck-75
 * http://vizor.io/visualgimmicks/area-51
 * http://vizor.io/novasfronteiras/cambo
+* http://vizor.io/reiska/simple-360
 
 ##3D Scenes
 
