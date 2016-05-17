@@ -15,7 +15,7 @@
 ##Visual Experiments
 * http://vizor.io/chegwin/yellow
 * http://vizor.io/iantruelove/spherewalker1
-http://vizor.io/fthr/spaceship-harddisk-3
+* http://vizor.io/fthr/spaceship-harddisk-3
 
 ##Interactive WebVR
 * http://vizor.io/fthr/buddha-head-statue-roomscale
