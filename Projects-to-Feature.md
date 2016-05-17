@@ -11,6 +11,9 @@
 * http://vizor.io/usersarelosers/hidden_agenda
 
 ##Architecture & Interiors
+* http://vizor.io/v/pax
+* http://vizor.io/v/7ly
+* http://vizor.io/v/xnb
 
 ##Visual Experiments
 * http://vizor.io/chegwin/yellow
