@@ -15,6 +15,8 @@ You can change some parameters to control behaviour of the embed.
 
 In code.
 ```
-<script src="//patches.vizor.io/scripts/embed.js" data-vizorurl="//patches.vizor.io/embed/matt/hmd-bake-spinner?autoplay=true&noheader=false" data-aspect="1.33"></script>
+<script src="//patches.vizor.io/scripts/embed.js" 
+data-vizorurl="//patches.vizor.io/embed/matt/hmd-bake-spinner?autoplay=true&noheader=false" 
+data-aspect="1.33"></script>
 ```
 
